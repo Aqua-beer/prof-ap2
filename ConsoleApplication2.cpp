@@ -3,40 +3,27 @@
 #include <cstdlib>
 #include <ctime>
 #include <windows.h>
-
-
 using namespace std;
 int playerLives = 3;
-
 int score = 0;
 //
-
 int currentLevel = 1;
-
 // 
-
 const int WIDTH = 20;
 const int HEIGHT = 12;
 bool bulletActive = false;
-
 int bulletX = 0;
 int bulletY = 0;
-
 char bulletDirection = 'd';
 //
-
 bool enemyBulletActive = false;
-
 int enemyBulletX = 0;
 int enemyBulletY = 0;
-
 char enemyBulletDirection = 'd';
 //
 bool enemy2BulletActive = false;
-
 int enemy2BulletX = 0;
 int enemy2BulletY = 0;
-
 char enemy2BulletDirection = 'd';
 //
 //
@@ -65,19 +52,24 @@ char playerDirection = 'd';
 //состояние враж танков и координаты
 bool enemy1Alive = true;
 bool enemy2Alive = true;
-
 int enemyX = 16;
 int enemyY = 2;
-
 int enemy2X = 16;
 int enemy2Y = 8;
 void showLevel()
+
 {
     cout << "LEVEL: " << currentLevel << endl;
 }
+void clearScreen()
+{
+    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+    COORD position = { 0, 0 };
+    SetConsoleCursorPosition(console, position);
+}
 void drawMap() {
 
-    system("cls");
+   clearScreen();
 cout << "LIVES: " << playerLives << endl;
     for (int y = 0; y < HEIGHT; y++) {
 
@@ -340,9 +332,6 @@ void moveEnemy2Bullet()
 int main() {
 
     srand(static_cast<unsigned int>(time(0)));
-
-    cout << "Welcome to Tank Game!" << endl;
-
     DWORD lastEnemyMove = GetTickCount64();
 
     while (true) {
@@ -372,7 +361,7 @@ int main() {
 
         if (checkWin()) {
             system("cls");
-            cout << "YOU WIN!" << endl;
+            cout << "///////YOU WIN!////////" << endl;
             cout << "Final score: " << score << endl;
             break;
         }
