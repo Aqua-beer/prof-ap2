@@ -81,44 +81,22 @@ void drawMap() {
     showLevel();
 
 }
-void shoot() {
+void shoot()
+{
+    if (bulletActive)
+        return;
 
-    int shotX = playerX;
-    int shotY = playerY;
+    bulletX = playerX;
+    bulletY = playerY;
 
-    
-    while (true) {
+    bulletDirection = playerDirection;
 
-        if (playerDirection == 'w') shotY--;
-        if (playerDirection == 's') shotY++;
-        if (playerDirection == 'a') shotX--;
-        if (playerDirection == 'd') shotX++;
+    if (bulletDirection == 'w') bulletY--;
+    if (bulletDirection == 's') bulletY++;
+    if (bulletDirection == 'a') bulletX--;
+    if (bulletDirection == 'd') bulletX++;
 
-        
-        if (gameMap[shotY][shotX] == '#') {
-            break;
-        }
-
-        
-        if (enemy1Alive &&
-            shotX == enemyX && shotY == enemyY) {
-
-            enemy1Alive = false;
-            score += 100;
-            cout << "\nEnemy 1 destroyed!" << endl;
-            break;
-        }
-
-        
-        if (enemy2Alive &&
-            shotX == enemy2X && shotY == enemy2Y) {
-
-            enemy2Alive = false;
-            score += 100;
-            cout << "\nEnemy 2 destroyed!" << endl;
-            break;
-        }
-    }
+    bulletActive = true;
 }
 void movePlayer() {
 
