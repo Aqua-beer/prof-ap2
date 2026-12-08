@@ -182,7 +182,7 @@ int main() {
     while (true) {
         drawMap();
 
-        cout << "\nWASD - Move | Q - Exit " << endl;
+        cout << "\nWASD - Move | F - Shoot | Q - Exit" << endl;
 
         movePlayer();
         moveEnemies();
