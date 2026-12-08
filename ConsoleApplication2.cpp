@@ -6,6 +6,7 @@
 
 
 using namespace std;
+int playerLives = 3;
 
 int score = 0;
 //
@@ -77,7 +78,7 @@ void showLevel()
 void drawMap() {
 
     system("cls");
-
+cout << "LIVES: " << playerLives << endl;
     for (int y = 0; y < HEIGHT; y++) {
 
         for (int x = 0; x < WIDTH; x++) {
@@ -108,9 +109,11 @@ void drawMap() {
             {
                 cout << "o";
             }
+            
             else {
                 cout << gameMap[y][x];
             }
+            
 
         }
 
@@ -305,6 +308,7 @@ void moveEnemyBullet()
     if (enemyBulletX == playerX && enemyBulletY == playerY)
     {
         enemyBulletActive = false;
+        playerLives--;
         cout << "\nYOU WERE HIT!" << endl;
     }
 }
@@ -329,6 +333,7 @@ void moveEnemy2Bullet()
     if (enemy2BulletX == playerX && enemy2BulletY == playerY)
     {
         enemy2BulletActive = false;
+        playerLives--;
         cout << "\nYOU WERE HIT!" << endl;
     }
 }
@@ -371,7 +376,15 @@ int main() {
             cout << "Final score: " << score << endl;
             break;
         }
+        if (playerLives <= 0)
+        {
+            system("cls");
 
+            cout << "GAME OVER!" << endl;
+            cout << "Final score: " << score << endl;
+
+            break;
+        }
         drawMap();
 
         cout << "\nWASD - Move | F - Shoot | Q - Exit" << endl;
