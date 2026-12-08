@@ -348,6 +348,22 @@ int main() {
         }
         moveBullet();
         movePlayer();
+        DWORD currentTime = GetTickCount64();
+
+        if (currentTime - lastEnemy1Shot >= 2000)
+        {
+            enemyShoot();
+            lastEnemy1Shot = currentTime;
+        }
+
+        if (currentTime - lastEnemy2Shot >= 3000)
+        {
+            enemy2Shoot();
+            lastEnemy2Shot = currentTime;
+        }
+
+        moveEnemyBullet();
+        moveEnemy2Bullet();
 
         if (checkWin()) {
             system("cls");
