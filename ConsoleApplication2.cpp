@@ -63,6 +63,9 @@ void drawMap() {
             if (x == playerX && y == playerY) {
                 cout << "P";
             }
+            else if (bulletActive && x == bulletX && y == bulletY) {
+                cout << "*";
+            }
             else if (enemy1Alive && x == enemyX && y == enemyY) {
                 cout << "E";
 
