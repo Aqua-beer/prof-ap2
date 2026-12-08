@@ -68,22 +68,31 @@ void movePlayer() {
     else if (key == 'q' || key == 'Q') {
         exit(0);
     }
-   
-    
+
+    // Проверяем границы карты
+    if (newX >= 0 && newX < WIDTH &&
+        newY >= 0 && newY < HEIGHT) {
+
+        // Проверяем стену
+        if (gameMap[newY][newX] != '#') {
+            playerX = newX;
+            playerY = newY;
+        }
+    }
 }
 
 
-int main()
-{
+int main() {
 
+    cout << "Welcome to Tank Game!" << endl;
 
-        cout << "Welcome to Tank Game!" << endl;
-
+    while (true) {
         drawMap();
 
         cout << "\nWASD - Move | Q - Exit" << endl;
 
         movePlayer();
-
-        return 0;
     }
+
+    return 0;
+}
