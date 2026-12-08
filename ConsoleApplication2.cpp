@@ -22,9 +22,16 @@ char gameMap[HEIGHT][WIDTH+1] = {
     "#                  #",
     "####################"
 };
-// Нач позиция танка игрока
+// Нач позиция танка игрока и врагов
 int playerX = 1;
 int playerY = 1;
+
+int enemyX = 16;
+int enemyY = 2;
+
+int enemy2X = 16;
+int enemy2Y = 8;
+
 void drawMap() {
 
     system("cls");
@@ -37,9 +44,16 @@ void drawMap() {
             if (x == playerX && y == playerY) {
                 cout << "P";
             }
+            else if (x == enemyX && y == enemyY) {
+                cout << "E";
+            }
+            else if (x == enemy2X && y == enemy2Y) {
+                cout << "E";
+            }
             else {
                 cout << gameMap[y][x];
             }
+
         }
 
         cout << endl;
@@ -92,7 +106,7 @@ int main() {
     while (true) {
         drawMap();
 
-        cout << "\nWASD - Move | Q - Exit" << endl;
+        cout << "\nWASD - Move | Q - Exit " << endl;
 
         movePlayer();
     }
