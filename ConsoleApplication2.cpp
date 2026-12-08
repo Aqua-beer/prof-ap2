@@ -1,5 +1,7 @@
 ﻿
 #include <iostream>
+#include <cstdlib>
+
 
 using namespace std;
 
@@ -20,14 +22,38 @@ char gameMap[HEIGHT][WIDTH+1] = {
     "#                  #",
     "####################"
 };
+// Нач позиция танка игрока
+int playerX = 1;
+int playerY = 1;
+void drawMap() {
 
-int main() {
+    system("cls");
 
-    cout << "====================" << endl;
-    cout << "     TANK GAME      " << endl;
-    cout << "====================" << endl;
+    for (int y = 0; y < HEIGHT; y++) {
 
-    cout << "Welcome to Tank Game!" << endl;
+        for (int x = 0; x < WIDTH; x++) {
 
-    return 0;
+            // Проверяем, нахожд игрока
+            if (x == playerX && y == playerY) {
+                cout << "P";
+            }
+            else {
+                cout << gameMap[y][x];
+            }
+        }
+
+        cout << endl;
+    }
 }
+
+
+int main()
+{
+
+
+        cout << "Welcome to Tank Game!" << endl;
+
+        drawMap();
+
+        return 0;
+    }
