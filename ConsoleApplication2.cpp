@@ -179,6 +179,38 @@ bool checkWin()
 {
     return !enemy1Alive && !enemy2Alive;
 }
+void moveBullet()
+{
+    if (!bulletActive)
+        return;
+
+    if (bulletDirection == 'w') bulletY--;
+    if (bulletDirection == 's') bulletY++;
+    if (bulletDirection == 'a') bulletX--;
+    if (bulletDirection == 'd') bulletX++;
+
+    if (bulletX < 0 || bulletX >= WIDTH ||
+        bulletY < 0 || bulletY >= HEIGHT ||
+        gameMap[bulletY][bulletX] == '#') {
+
+        bulletActive = false;
+        return;
+    }
+
+    if (enemy1Alive && bulletX == enemyX && bulletY == enemyY) {
+        enemy1Alive = false;
+        score += 100;
+        bulletActive = false;
+        return;
+    }
+
+    if (enemy2Alive && bulletX == enemy2X && bulletY == enemy2Y) {
+        enemy2Alive = false;
+        score += 100;
+        bulletActive = false;
+        return;
+    }
+}
 
 int main() {
 
@@ -186,15 +218,15 @@ int main() {
 
     cout << "Welcome to Tank Game!" << endl;
 
-    DWORD lastEnemyMove = GetTickCount();
+    DWORD lastEnemyMove = GetTickCount64();
 
     while (true) {
 
-        if (GetTickCount() - lastEnemyMove >= 500) {
+        if (GetTickCount64() - lastEnemyMove >= 500) {
             moveEnemies();
-            lastEnemyMove = GetTickCount();
+            lastEnemyMove = GetTickCount64();
         }
-
+        moveBullet();
         movePlayer();
 
         if (checkWin()) {
