@@ -8,8 +8,11 @@
 using namespace std;
 
 int score = 0;
+//
 
 int currentLevel = 1;
+
+// 
 
 const int WIDTH = 20;
 const int HEIGHT = 12;
@@ -19,17 +22,25 @@ int bulletX = 0;
 int bulletY = 0;
 
 char bulletDirection = 'd';
+//
 
+bool enemyBulletActive = false;
+
+int enemyBulletX = 0;
+int enemyBulletY = 0;
+
+char enemyBulletDirection = 'd';
+//
 char gameMap[HEIGHT][WIDTH+1] = {
     "####################",
     "#                  #",
     "#                  #",
     "#    ##      ##    #",
     "#                  #",
-    "#          ##      #",
+    "#          #       #",
     "#                  #",
     "#                  #",
-    "#      ##          #",
+    "#   ##             #",
     "#            ##    #",
     "#                  #",
     "####################"
