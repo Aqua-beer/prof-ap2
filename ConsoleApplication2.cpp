@@ -53,21 +53,24 @@ void movePlayer() {
     int newY = playerY;
 
     //  направление движения
-    if (key == 'w' || key == 'W') {
+
+    if (key == 'w' || key == 'W' || key == 'ц' || key == 'Ц') {
         newY--;
     }
-    else if (key == 's' || key == 'S') {
+    else if (key == 's' || key == 'S' || key == 'ы' || key == 'Ы') {
         newY++;
     }
-    else if (key == 'a' || key == 'A') {
+    else if (key == 'a' || key == 'A' || key == 'ф' || key == 'Ф') {
         newX--;
     }
-    else if (key == 'd' || key == 'D') {
+    else if (key == 'd' || key == 'D' || key == 'в' || key == 'В') {
         newX++;
     }
-    else if (key == 'q' || key == 'Q') {
+    else if (key == 'q' || key == 'Q' || key == 'й' || key == 'Й') {
         exit(0);
     }
+
+    
 
     // Проверяем границы карты
     if (newX >= 0 && newX < WIDTH &&
