@@ -191,6 +191,13 @@ int main() {
 
         movePlayer();
         moveEnemies();
+        if (checkWin())
+        {
+            system("cls");
+            cout << "YOU WIN!" << endl;
+            cout << "Final score: " << score << endl;
+            break;
+        }
     }
 
     return 0;
