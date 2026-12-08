@@ -5,6 +5,7 @@
 
 
 using namespace std;
+int score = 0;
 
 const int WIDTH = 20;
 const int HEIGHT = 12;
@@ -51,6 +52,7 @@ void drawMap() {
             }
             else if (enemy1Alive && x == enemyX && y == enemyY) {
                 cout << "E";
+
             }
             else if (enemy2Alive && x == enemy2X && y == enemy2Y) {
                 cout << "E";
@@ -62,7 +64,7 @@ void drawMap() {
         }
 
         cout << endl;
-    }
+    }   cout << "\nScore: " << score << endl;
 }
 
 void shoot() {
@@ -88,6 +90,7 @@ void shoot() {
             shotX == enemyX && shotY == enemyY) {
 
             enemy1Alive = false;
+            score += 100;
             cout << "\nEnemy 1 destroyed!" << endl;
             break;
         }
@@ -97,6 +100,7 @@ void shoot() {
             shotX == enemy2X && shotY == enemy2Y) {
 
             enemy2Alive = false;
+            score += 100;
             cout << "\nEnemy 2 destroyed!" << endl;
             break;
         }
