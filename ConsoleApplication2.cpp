@@ -7,7 +7,7 @@
 
 using namespace std;
 int score = 0;
-
+int currentLevel = 1;
 const int WIDTH = 20;
 const int HEIGHT = 12;
 
@@ -39,7 +39,10 @@ int enemyY = 2;
 
 int enemy2X = 16;
 int enemy2Y = 8;
-
+void showLevel()
+{
+    cout << "LEVEL: " << currentLevel << endl;
+}
 void drawMap() {
 
     system("cls");
@@ -66,6 +69,8 @@ void drawMap() {
 
         cout << endl;
     }   cout << "\nScore: " << score << endl;
+    showLevel();
+
 }
 void shoot() {
 
