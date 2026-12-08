@@ -66,7 +66,6 @@ void drawMap() {
         cout << endl;
     }   cout << "\nScore: " << score << endl;
 }
-
 void shoot() {
 
     int shotX = playerX;
@@ -106,7 +105,6 @@ void shoot() {
         }
     }
 }
-
 void movePlayer() {
 
     char key = _getch();
@@ -177,7 +175,10 @@ void moveEnemies() {
         enemy2Y = newY;
     }
 }
-
+bool checkWin()
+{
+    return !enemy1Alive && !enemy2Alive;
+}
 
 int main() {
 
