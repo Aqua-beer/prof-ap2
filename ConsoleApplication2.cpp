@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <windows.h>
 
 
 using namespace std;
@@ -106,6 +107,10 @@ void shoot() {
     }
 }
 void movePlayer() {
+
+    if (!_kbhit()) {
+        return;
+    }
 
     char key = _getch();
 
