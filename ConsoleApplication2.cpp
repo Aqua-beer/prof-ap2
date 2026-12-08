@@ -187,22 +187,33 @@ bool checkWin()
 
 int main() {
 
+    srand(static_cast<unsigned int>(time(0)));
+
     cout << "Welcome to Tank Game!" << endl;
 
-    while (true) {
-        drawMap();
+    DWORD lastEnemyMove = GetTickCount();
 
-        cout << "\nWASD - Move | F - Shoot | Q - Exit" << endl;
+    while (true) {
+
+        if (GetTickCount() - lastEnemyMove >= 500) {
+            moveEnemies();
+            lastEnemyMove = GetTickCount();
+        }
 
         movePlayer();
-        moveEnemies();
-        if (checkWin())
-        {
+
+        if (checkWin()) {
             system("cls");
             cout << "YOU WIN!" << endl;
             cout << "Final score: " << score << endl;
             break;
         }
+
+        drawMap();
+
+        cout << "\nWASD - Move | F - Shoot | Q - Exit" << endl;
+
+        Sleep(30);
     }
 
     return 0;
