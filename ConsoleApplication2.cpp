@@ -77,12 +77,20 @@ void drawMap() {
             else if (bulletActive && x == bulletX && y == bulletY) {
                 cout << "*";
             }
+           
+            
             else if (enemy1Alive && x == enemyX && y == enemyY) {
                 cout << "E";
 
             }
             else if (enemy2Alive && x == enemy2X && y == enemy2Y) {
                 cout << "E";
+            }
+
+            else if (enemyBulletActive &&
+                x == enemyBulletX && y == enemyBulletY)
+            {
+                cout << "o";
             }
             else {
                 cout << gameMap[y][x];
