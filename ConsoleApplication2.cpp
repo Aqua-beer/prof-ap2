@@ -240,6 +240,30 @@ void enemyShoot()
         enemyBulletDirection = 'w';
     enemyBulletActive = true;
 }
+void moveEnemyBullet()
+{
+    if (!enemyBulletActive)
+        return;
+
+    if (enemyBulletDirection == 'w') enemyBulletY--;
+    if (enemyBulletDirection == 's') enemyBulletY++;
+    if (enemyBulletDirection == 'a') enemyBulletX--;
+    if (enemyBulletDirection == 'd') enemyBulletX++;
+
+    if (enemyBulletX < 0 || enemyBulletX >= WIDTH ||
+        enemyBulletY < 0 || enemyBulletY >= HEIGHT ||
+        gameMap[enemyBulletY][enemyBulletX] == '#')
+    {
+        enemyBulletActive = false;
+        return;
+    }
+
+    if (enemyBulletX == playerX && enemyBulletY == playerY)
+    {
+        enemyBulletActive = false;
+        cout << "\nYOU WERE HIT!" << endl;
+    }
+}
 int main() {
 
     srand(static_cast<unsigned int>(time(0)));
