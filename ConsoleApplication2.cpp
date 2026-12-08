@@ -23,12 +23,12 @@ char gameMap[HEIGHT][WIDTH+1] = {
     "#                  #",
     "####################"
 };
-// Нач позиция танка игрока и врагов
+// Нач позиция танка игрока 
 int playerX = 1;
 int playerY = 1;
 
 char playerDirection = 'd';
-
+//состояние враж танков и координаты
 bool enemy1Alive = true;
 bool enemy2Alive = true;
 
@@ -46,14 +46,13 @@ void drawMap() {
 
         for (int x = 0; x < WIDTH; x++) {
 
-            // Проверяем, нахожд игрока
             if (x == playerX && y == playerY) {
                 cout << "P";
             }
-            else if (x == enemyX && y == enemyY) {
+            else if (enemy1Alive && x == enemyX && y == enemyY) {
                 cout << "E";
             }
-            else if (x == enemy2X && y == enemy2Y) {
+            else if (enemy2Alive && x == enemy2X && y == enemy2Y) {
                 cout << "E";
             }
             else {
@@ -111,32 +110,34 @@ void movePlayer() {
     int newX = playerX;
     int newY = playerY;
 
-    //  направление движения
-
-    if (key == 'w' || key == 'W' || key == 'ц' || key == 'Ц') {
+    if (key == 'w' || key == 'W' || key == 'ц' || key == 'Ц' ) {
         newY--;
+        playerDirection = 'w';
     }
     else if (key == 's' || key == 'S' || key == 'ы' || key == 'Ы') {
         newY++;
+        playerDirection = 's';
     }
     else if (key == 'a' || key == 'A' || key == 'ф' || key == 'Ф') {
         newX--;
+        playerDirection = 'a';
     }
     else if (key == 'd' || key == 'D' || key == 'в' || key == 'В') {
         newX++;
+        playerDirection = 'd';
+    }
+    else if (key == 'f' || key == 'F' || key == 'а' || key == 'А') {
+        shoot();
     }
     else if (key == 'q' || key == 'Q' || key == 'й' || key == 'Й') {
         exit(0);
     }
 
-    
-    if (newX >= 0 && newX < WIDTH &&
-        newY >= 0 && newY < HEIGHT) {
-   
-        if (gameMap[newY][newX] != '#') {
-            playerX = newX;
-            playerY = newY;
-        }
+    if (newX >= 0 && newX < WIDTH && newY >= 0 && newY < HEIGHT &&
+        gameMap[newY][newX] != '#') {
+
+        playerX = newX;
+        playerY = newY;
     }
 }
 void moveEnemies() {
