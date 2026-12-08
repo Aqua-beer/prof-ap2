@@ -1,4 +1,4 @@
-﻿
+﻿#include <conio.h>
 #include <iostream>
 #include <cstdlib>
 
@@ -45,6 +45,32 @@ void drawMap() {
         cout << endl;
     }
 }
+void movePlayer() {
+
+    char key = _getch();
+
+    int newX = playerX;
+    int newY = playerY;
+
+    //  направление движения
+    if (key == 'w' || key == 'W') {
+        newY--;
+    }
+    else if (key == 's' || key == 'S') {
+        newY++;
+    }
+    else if (key == 'a' || key == 'A') {
+        newX--;
+    }
+    else if (key == 'd' || key == 'D') {
+        newX++;
+    }
+    else if (key == 'q' || key == 'Q') {
+        exit(0);
+    }
+   
+    
+}
 
 
 int main()
@@ -54,6 +80,10 @@ int main()
         cout << "Welcome to Tank Game!" << endl;
 
         drawMap();
+
+        cout << "\nWASD - Move | Q - Exit" << endl;
+
+        movePlayer();
 
         return 0;
     }
