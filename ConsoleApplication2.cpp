@@ -31,6 +31,17 @@ int enemyBulletY = 0;
 
 char enemyBulletDirection = 'd';
 //
+bool enemy2BulletActive = false;
+
+int enemy2BulletX = 0;
+int enemy2BulletY = 0;
+
+char enemy2BulletDirection = 'd';
+//
+//
+DWORD lastEnemy1Shot = 0;
+DWORD lastEnemy2Shot = 0;
+//
 char gameMap[HEIGHT][WIDTH+1] = {
     "####################",
     "#                  #",
@@ -248,6 +259,26 @@ void enemyShoot()
         enemyBulletDirection = 'w';
     enemyBulletActive = true;
 }
+void enemy2Shoot()
+
+{
+    if (!enemy2Alive || enemy2BulletActive)
+        return;
+
+    enemy2BulletX = enemy2X;
+    enemy2BulletY = enemy2Y;
+
+    if (playerX > enemy2X)
+        enemy2BulletDirection = 'd';
+    else if (playerX < enemy2X)
+        enemy2BulletDirection = 'a';
+    else if (playerY > enemy2Y)
+        enemy2BulletDirection = 's';
+    else
+        enemy2BulletDirection = 'w';
+
+    enemy2BulletActive = true;
+}
 void moveEnemyBullet()
 {
     if (!enemyBulletActive)
@@ -269,6 +300,30 @@ void moveEnemyBullet()
     if (enemyBulletX == playerX && enemyBulletY == playerY)
     {
         enemyBulletActive = false;
+        cout << "\nYOU WERE HIT!" << endl;
+    }
+}
+void moveEnemy2Bullet()
+{
+    if (!enemy2BulletActive)
+        return;
+
+    if (enemy2BulletDirection == 'w') enemy2BulletY--;
+    if (enemy2BulletDirection == 's') enemy2BulletY++;
+    if (enemy2BulletDirection == 'a') enemy2BulletX--;
+    if (enemy2BulletDirection == 'd') enemy2BulletX++;
+
+    if (enemy2BulletX < 0 || enemy2BulletX >= WIDTH ||
+        enemy2BulletY < 0 || enemy2BulletY >= HEIGHT ||
+        gameMap[enemy2BulletY][enemy2BulletX] == '#')
+    {
+        enemy2BulletActive = false;
+        return;
+    }
+
+    if (enemy2BulletX == playerX && enemy2BulletY == playerY)
+    {
+        enemy2BulletActive = false;
         cout << "\nYOU WERE HIT!" << endl;
     }
 }
