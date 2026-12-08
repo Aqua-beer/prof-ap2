@@ -27,6 +27,11 @@ char gameMap[HEIGHT][WIDTH+1] = {
 int playerX = 1;
 int playerY = 1;
 
+char playerDirection = 'd';
+
+bool enemy1Alive = true;
+bool enemy2Alive = true;
+
 int enemyX = 16;
 int enemyY = 2;
 
@@ -60,6 +65,45 @@ void drawMap() {
         cout << endl;
     }
 }
+
+void shoot() {
+
+    int shotX = playerX;
+    int shotY = playerY;
+
+    
+    while (true) {
+
+        if (playerDirection == 'w') shotY--;
+        if (playerDirection == 's') shotY++;
+        if (playerDirection == 'a') shotX--;
+        if (playerDirection == 'd') shotX++;
+
+        
+        if (gameMap[shotY][shotX] == '#') {
+            break;
+        }
+
+        
+        if (enemy1Alive &&
+            shotX == enemyX && shotY == enemyY) {
+
+            enemy1Alive = false;
+            cout << "\nEnemy 1 destroyed!" << endl;
+            break;
+        }
+
+        
+        if (enemy2Alive &&
+            shotX == enemy2X && shotY == enemy2Y) {
+
+            enemy2Alive = false;
+            cout << "\nEnemy 2 destroyed!" << endl;
+            break;
+        }
+    }
+}
+
 void movePlayer() {
 
     char key = _getch();
