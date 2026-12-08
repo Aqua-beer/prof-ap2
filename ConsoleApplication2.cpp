@@ -6,10 +6,19 @@
 
 
 using namespace std;
+
 int score = 0;
+
 int currentLevel = 1;
+
 const int WIDTH = 20;
 const int HEIGHT = 12;
+bool bulletActive = false;
+
+int bulletX = 0;
+int bulletY = 0;
+
+char bulletDirection = 'd';
 
 char gameMap[HEIGHT][WIDTH+1] = {
     "####################",
