@@ -222,7 +222,24 @@ void moveBullet()
         return;
     }
 }
+void enemyShoot()
+{
+    if (!enemy1Alive || enemyBulletActive)
+        return;
 
+    enemyBulletX = enemyX;
+    enemyBulletY = enemyY;
+
+    if (playerX > enemyX)
+        enemyBulletDirection = 'd';
+    else if (playerX < enemyX)
+        enemyBulletDirection = 'a';
+    else if (playerY > enemyY)
+        enemyBulletDirection = 's';
+    else
+        enemyBulletDirection = 'w';
+    enemyBulletActive = true;
+}
 int main() {
 
     srand(static_cast<unsigned int>(time(0)));
