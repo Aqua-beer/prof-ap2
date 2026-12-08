@@ -1,6 +1,7 @@
 ﻿#include <conio.h>
 #include <iostream>
 #include <cstdlib>
+#include <ctime>
 
 
 using namespace std;
@@ -12,13 +13,13 @@ char gameMap[HEIGHT][WIDTH+1] = {
     "####################",
     "#                  #",
     "#                  #",
-    "#    ##            #",
+    "#    ##      ##    #",
     "#                  #",
     "#          ##      #",
     "#                  #",
     "#                  #",
     "#      ##          #",
-    "#                  #",
+    "#            ##    #",
     "#                  #",
     "####################"
 };
@@ -85,16 +86,46 @@ void movePlayer() {
     }
 
     
-
-    // Проверяем границы карты
     if (newX >= 0 && newX < WIDTH &&
         newY >= 0 && newY < HEIGHT) {
-
-        // Проверяем стену
+   
         if (gameMap[newY][newX] != '#') {
             playerX = newX;
             playerY = newY;
         }
+    }
+}
+void moveEnemies() {
+
+    int dx[] = { 0, 0, -1, 1 };
+    int dy[] = { -1, 1, 0, 0 };
+
+   
+    int direction = rand() % 4;
+
+    int newX = enemyX + dx[direction];
+    int newY = enemyY + dy[direction];
+
+    if (gameMap[newY][newX] != '#' &&
+        !(newX == playerX && newY == playerY) &&
+        !(newX == enemy2X && newY == enemy2Y)) {
+
+        enemyX = newX;
+        enemyY = newY;
+    }
+
+    
+    direction = rand() % 4;
+
+    newX = enemy2X + dx[direction];
+    newY = enemy2Y + dy[direction];
+
+    if (gameMap[newY][newX] != '#' &&
+        !(newX == playerX && newY == playerY) &&
+        !(newX == enemyX && newY == enemyY)) {
+
+        enemy2X = newX;
+        enemy2Y = newY;
     }
 }
 
@@ -109,6 +140,7 @@ int main() {
         cout << "\nWASD - Move | Q - Exit " << endl;
 
         movePlayer();
+        moveEnemies();
     }
 
     return 0;
